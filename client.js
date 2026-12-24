@@ -8,7 +8,11 @@ async function post(path, body = {}) {
     body: JSON.stringify(body),
   });
   const data = await response.json();
-  if (!response.ok) throw Error(data.error || "Use the local server address.");
+  if (!response.ok)
+    throw Object.assign(Error(data.error || "Use the local server address."), {
+      rejected: data.rejected,
+      beforeSubmission: data.beforeSubmission,
+    });
   return data;
 }
 const message = (text) => ($("status").textContent = text);
@@ -41,7 +45,17 @@ preview();
 reset.onclick = async () => {
   reset.disabled = true;
   try {
-    if (quote && !action) await post("/discard", quote);
+    if (quote && !action) {
+      await post("/discard", quote);
+      quote = null;
+      lock(false);
+      go.hidden = false;
+      go.textContent = "Check price";
+      reset.hidden = true;
+      reset.disabled = false;
+      message("Edit your banner and check the new price.");
+      return;
+    }
     location.reload();
   } catch (error) {
     message(error.message + " Reload to reset locally.");
@@ -115,14 +129,21 @@ form.onsubmit = async (event) => {
     message("Request sent…");
     await poll();
   } catch (error) {
+    if (error.rejected) {
+      go.hidden = true;
+      reset.hidden = false;
+      message(error.message);
+      return;
+    }
     message(
       error.message +
         (action ? " Check your runs in Leap before you start over." : ""),
     );
-    if (action === "/start" && error.message.includes("price changed")) {
+    if (action === "/start" && error.beforeSubmission) {
       action = null;
       go.hidden = true;
       reset.textContent = "Discard quote";
+      message(error.message + " No run started.");
     }
   } finally {
     controls.disabled = false;

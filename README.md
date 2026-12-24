@@ -4,13 +4,11 @@ Build profile banners with the Leap API in Node.js. Preview a platform crop and 
 
 This app replaces the 2023 cover image demo. Keep your key on the server.
 
-[Use this template](https://github.com/leap-ai/leap-ai-cover-images/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_readme)
-
-![Local demo of AI cover image generator for LinkedIn, YouTube, X, Facebook and Twitch](preview.png)
+[Use this template](https://github.com/leap-ai/leap-ai-cover-images/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_readme)
 
 ## Try the local demo
 
-Use Node.js 22.13 or newer. The app has no package dependencies. The demo makes no calls to Leap.
+Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
 
 ```sh
 git clone https://github.com/leap-ai/leap-ai-cover-images.git
@@ -20,6 +18,39 @@ npm start
 ```
 
 Open [http://127.0.0.1:4315](http://127.0.0.1:4315). Change the platform and the cover text. Select **Check price**, then **Run demo**. The preview uses a fixed illustration. It shows the frame and sample text placement.
+
+![Platform selector, title and sample banner crop](preview.png)
+
+## Adapt one design for two platforms
+
+Start with a wide LinkedIn banner. Change `site` to `youtube` and check how the same line fits a taller frame. The local preview helps you spot long titles. Check the lettering in the live result before publishing.
+
+This is the body for `POST /v1/quotes`.
+
+```json
+{
+  "model": "leap/profile-banner@1",
+  "input": {
+    "about": "Independent bookshop and reading club",
+    "site": "linkedin",
+    "look": "drawn",
+    "words": "After Hours",
+    "colors": "Indigo and warm ivory",
+    "n": 1
+  }
+}
+```
+
+Check the current `site` options from your terminal with Node.js. This reads the public schema without a key. It sends no prompt or file and starts no run.
+
+```sh
+node --input-type=module <<'JS'
+const response = await fetch("https://api.tryleap.ai/v1/public/models/leap/profile-banner@1")
+if (!response.ok) throw Error("Model lookup failed " + response.status)
+const model = await response.json()
+console.log(model.id, model.status, model.input_schema.properties.site)
+JS
+```
 
 ## Connect to Leap
 
@@ -40,10 +71,12 @@ The server uses [leap/profile-banner@1](https://api.tryleap.ai/v1/public/models/
 It sends `about`, `site`, `look` and `n: 1`. It omits blank `words` and `colors`.
 The selected site controls the output shape. The model controls the final placement of text.
 
-A quote is free and lasts five minutes in this app. The server checks the price again before [POST /v1/generations](https://www.tryleap.ai/docs/generations). A changed price stops the run. A quote does not lock the price.
+A quote is free and lasts five minutes in this app. The server checks the price again before [POST /v1/generations](https://www.tryleap.ai/docs/generations?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_docs). A changed price stops the run. A quote does not lock the price.
 Retry a lost response with **Resume this run**. The server uses the same idempotency key.
 Keep the tab and server open. Closing either does not cancel a paid run. If you lose the page, check Leap before you retry.
 Output links expire after 24 hours. Save your result.
+
+If the first submission times out, check your runs in Leap. **Resume this run** sends the same request and key if the server still needs a run ID. If Leap never received the original request, this can start a paid run at the current price.
 
 ## Before you publish your own app
 
@@ -53,8 +86,8 @@ Add sign-in, per-user access checks, rate limits and a budget before you expose 
 Store each run and its idempotency key with its owner in a database.
 
 For a 401, check the key on the server. For a 403, check its scopes.
-For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing).
-For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors).
+For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_docs).
+For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_docs).
 
 The Leap mark identifies the API provider. Replace it with your own branding for your project.
 

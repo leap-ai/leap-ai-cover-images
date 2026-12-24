@@ -126,3 +126,43 @@ test("a failed quote returns a safe message", async () => {
   const { app, calls } = fixture({ fail: true });
   await assert.rejects(app("/quote", input), /Check the API key/);
 });
+
+test("a lost response keeps the same key even if a later quote would cost more", async () => {
+  let prices = 0;
+  const keys = [];
+  const action = createApp("example", async (url, opts) => {
+    if (url.endsWith("/files"))
+      return Response.json({ id: "file_" + "p".repeat(24) });
+    if (url.endsWith("/quotes"))
+      return Response.json({ cost_usd: ++prices <= 2 ? "0.10" : "0.20" });
+    if (url.endsWith("/generations")) {
+      keys.push(opts.headers["Idempotency-Key"]);
+      if (keys.length === 1) throw Error("lost response");
+      return Response.json({ id: "gen_" + "a".repeat(24) });
+    }
+    return Response.json({ status: "running" });
+  });
+  const q = await action("/quote", input);
+  await assert.rejects(action("/start", q), /lost response/);
+  const result = await action("/start", q);
+  assert.equal(result.status, "running");
+  assert.deepEqual(keys, [q.token, q.token]);
+});
+
+test("a connection failure during price confirmation permits discard", async () => {
+  const id = "file_" + "p".repeat(24);
+  let quotes = 0;
+  const action = createApp("example", async (url, opts) => {
+    if (opts.method === "DELETE") return Response.json({ id, deleted: true });
+    if (url.endsWith("/files")) return Response.json({ id });
+    assert.ok(url.endsWith("/quotes"));
+    if (++quotes === 2) throw Error("connection lost");
+    return Response.json({ cost_usd: "0.10" });
+  });
+  const q = await action("/quote", input);
+  await assert.rejects(
+    action("/start", q),
+    (error) => error.beforeSubmission === true,
+  );
+  assert.equal((await action("/discard", q)).ok, true);
+});

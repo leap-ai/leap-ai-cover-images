@@ -38,7 +38,14 @@ export function createApp(key, request = fetch) {
       signal: AbortSignal.timeout(30000),
       body: Buffer.isBuffer(body) ? body : JSON.stringify(body),
     });
-    check(response);
+    try {
+      check(response);
+    } catch (error) {
+      error.rejected =
+        path === "generations" &&
+        [400, 401, 402, 403, 422, 429].includes(response.status);
+      throw error;
+    }
     return {
       ...(await response.json()),
       wait: Math.max(2, Number(response.headers.get("retry-after")) || 3),
@@ -69,18 +76,43 @@ export function createApp(key, request = fetch) {
     return { token, cost: job.cost };
   }
   async function start(job, token) {
-    if (!job.sent) {
-      if (Date.now() > job.expires) throw new Problem("Get a new quote.");
-      if ((await price(job.payload)) !== job.cost)
-        throw new Problem("The price changed. Reset and get a new quote.");
+    const firstAttempt = !job.sent;
+    if (firstAttempt) {
+      try {
+        if (Date.now() > job.expires) throw new Problem("The quote expired.");
+        if ((await price(job.payload)) !== job.cost)
+          throw new Problem(
+            "The price changed. Get a new quote before you generate.",
+          );
+        if (!jobs.has(token))
+          throw new Problem("The quote expired before confirmation.");
+      } catch (error) {
+        const problem =
+          error instanceof Problem
+            ? error
+            : new Problem("Cannot confirm the price.");
+        problem.beforeSubmission = true;
+        throw problem;
+      }
       job.sent = true;
       clearTimeout(job.timer);
       setTimeout(() => jobs.delete(token), 86400000).unref();
     }
     if (key) {
-      const run = await api("generations", job.payload, {
-        "Idempotency-Key": token,
-      });
+      // Only a refusal on the first attempt rules out an earlier accepted run.
+      let run;
+      try {
+        run = await api("generations", job.payload, {
+          "Idempotency-Key": token,
+        });
+      } catch (error) {
+        if (firstAttempt && error.rejected) {
+          jobs.delete(token);
+        } else {
+          error.rejected = false;
+        }
+        throw error;
+      }
       if (!/^gen_[A-Za-z0-9]{24}$/.test(run.id))
         throw new Problem("Unknown run ID. Check your runs in Leap.");
       job.id = run.id;
