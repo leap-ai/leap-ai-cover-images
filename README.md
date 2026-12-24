@@ -1,44 +1,61 @@
-# Leap AI Cover Images 🎆
+# AI cover image generator for LinkedIn, YouTube, X, Facebook and Twitch
 
-Welcome! This repo has a working implementation of how to generate AI cover images using Leap AI. ✨
+Build profile banners with the Leap API in Node.js. Preview a platform crop and title in the browser. Choose a look and colors for the final design.
 
-Try it out [here](https://ai-cover-images.vercel.app/)!
+This app replaces the 2023 cover image demo. Keep your key on the server.
 
-Get started by forking this repository (button top right), and downloading it to your computer. From there follow the below :)
+[Use this template](https://github.com/leap-ai/leap-ai-cover-images/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_readme)
 
-# Getting started
+![Local demo of AI cover image generator for LinkedIn, YouTube, X, Facebook and Twitch](preview.png)
 
-1. Learn more about [AI Backgrounds with Leap](https://www.tryleap.ai/use-cases/backgrounds-headers)
-2. Read our [AI Backgrounds Guide](https://www.tryleap.ai/docs/generating-backgrounds)
-3. Visit the [Leap Developer Hub](https://www.tryleap.ai/developers)
+## Try the local demo
 
-### Setup
+Use Node.js 22.13 or newer. The app has no package dependencies. The demo makes no calls to Leap.
 
-1. Add your credentials in .env, following the .envExample file
-2. Head to `pages/index.tsx` for editing text, prompts, and colors to match your theme
-3. Adjust image prompts in `helpers/prompts.ts`
-4. Adjust the number of images generated w/ the numberOfImages parameter in `/pages/api/generate`
+```sh
+git clone https://github.com/leap-ai/leap-ai-cover-images.git
+cd leap-ai-cover-images
+npm test
+npm start
+```
 
-### Run it locally
+Open [http://127.0.0.1:4315](http://127.0.0.1:4315). Change the platform and the cover text. Select **Check price**, then **Run demo**. The preview uses a fixed illustration. It shows the frame and sample text placement.
 
-1. Open the terminal
-2. Run `npm install` to grab the necessary packages
-3. Hit `npm run dev` to start your server on `http://localhost:3000`
-4. Enter a prompt or choose a style to generate
-5. Click the Generate Cover Button
+## Connect to Leap
 
-### Deploy to the world
+1. Stop the local server.
+2. [Create a workspace key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_setup) with `generations:read` and `generations:write`.
+3. Copy [`.env.example`](.env.example) to `.env` in this directory.
+4. Set `LEAP_API_KEY` in that file. Set `LEAP_LIVE=1` to enable live mode.
+5. Run `npm start` again. Reload the page and check for **Live**.
 
-1. Push all your changes to Github (or another git provider)
-2. Head to vercel.app, import your repo, and hit deploy
-3. note: you will need vercel pro plan or `/pages/api/generate` call will likely timeout after 10 sec. You can also deploy on [Zeet](https://zeet.co/) to avoid this issue.
+Enter a short description and choose a platform. Add optional words and colors. **Check price** sends the fields to Leap for a free quote. **Generate** spends credit on a successful run. Check spelling and layout before you use the cover.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/alexschachne/leap-ai-cover-images.git)
+## How it works
 
-### You've got off localhost 👏
+[client.js](client.js) runs in the browser. [leap.js](leap.js) runs on the server and talks to Leap.
+[local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
-This is huge! You've got an AI image app running on the web, and you can share it with the world.
+The server uses [leap/profile-banner@1](https://api.tryleap.ai/v1/public/models/leap/profile-banner@1), a preview preset.
+It sends `about`, `site`, `look` and `n: 1`. It omits blank `words` and `colors`.
+The selected site controls the output shape. The model controls the final placement of text.
 
-if you got value from this -- plz give us a star 🙂⭐
+A quote is free and lasts five minutes in this app. The server checks the price again before [POST /v1/generations](https://www.tryleap.ai/docs/generations). A changed price stops the run. A quote does not lock the price.
+Retry a lost response with **Resume this run**. The server uses the same idempotency key.
+Keep the tab and server open. Closing either does not cancel a paid run. If you lose the page, check Leap before you retry.
+Output links expire after 24 hours. Save your result.
 
-built w/ ❤️ by [alex](https://twitter.com/thealexshaq) with [Leap AI](https://tryleap.ai)
+## Before you publish your own app
+
+Keep this example on a trusted computer. Anyone with local access can use the server.
+Keep the key out of browser code, screenshots, logs and Git.
+Add sign-in, per-user access checks, rate limits and a budget before you expose the server to other users.
+Store each run and its idempotency key with its owner in a database.
+
+For a 401, check the key on the server. For a 403, check its scopes.
+For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing).
+For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors).
+
+The Leap mark identifies the API provider. Replace it with your own branding for your project.
+
+[More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE.md)

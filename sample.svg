@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+<title>Coastal villa above a blue bay</title>
+<defs><linearGradient id="sky" x2="1" y2=".3"><stop stop-color="#123097"/><stop offset=".5" stop-color="#1474c9"/><stop offset="1" stop-color="#69d9eb"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#sky)"/>
+<circle cx="820" cy="285" r="96" fill="#ffeaba"/>
+<path fill="#3d9bd8" d="M0 405Q230 330 506 371T890 346L1200 376V675H0Z"/>
+<path fill="#143783" d="M0 452Q311 350 615 419L902 370L1200 299V675H0Z"/>
+<path fill="#39dcd9" d="M350 428L902 372V675H0Z"/>
+<path fill="#109ebd" d="M410 450L780 421L600 468L936 444L800 675H0V548Z"/>
+<path fill="#fff2c9" d="M905 378V243L1010 193L1153 224V417Z"/>
+<path fill="#fa8d6d" d="M1010 193L1153 224V417L1010 390Z"/>
+<path fill="#19409b" d="M938 352V277a23 30 0 1 1 46 0V362ZM1116 291v100l-59-10v-90a29 35 0 0 1 59 0"/>
+<path fill="#ff7459" d="M798 362L988 320V503L798 511Z"/>
+<path fill="#ffdfad" d="M988 320L1200 348V675H988Z"/>
+<path fill="#132e72" d="M837 456V394a23 27 0 1 1 46 0V456ZM909 454V388a23 28 0 1 1 46 0V454ZM1040 516V417a49 46 0 0 1 98 0V516Z"/>
+<path fill="#124365" d="M665 675V458Q835 394 1017 473T1200 453V675Z"/>
+<path fill="#087473" d="M682 456C623 452 702 204 717 280S761 438 723 450M770 456Q716 423 766 223Q806 381 789 448Z"/>
+<path fill="#ffb35b" d="M595 675L710 550L914 501L1200 647V675Z"/>
+<path fill="none" stroke="#143783" stroke-width="5" d="M585 258q24-1 34 18 4-18 30-26M655 222q19 1 25 12 8-12 23-17"/>
+<path fill="none" stroke="#d5fff3" stroke-width="3" d="M409 435l95-7M529 438l80-6M491 463l118-7M338 502l97-9M540 523l115-8"/>
+</svg>

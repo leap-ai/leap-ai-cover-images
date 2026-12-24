@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cover studio · Leap examples</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><img class="mark" alt="" src="/leap.png" /> Leap
+        <span>/</span> Examples</strong
+      >
+      <a
+        href="https://www.tryleap.ai/docs/models"
+        target="_blank"
+        rel="noreferrer"
+        >Model docs ↗</a
+      >
+    </header>
+    <main>
+      <div class="intro">
+        <div class="meta">Profile banners / Leap API</div>
+        <h1>Cover studio</h1>
+        <p>
+          Design a cover for your profile. Preview the crop before you request
+          an image.
+        </p>
+      </div>
+      <div class="grid">
+        <form>
+          <fieldset disabled>
+            <div class="row">
+              <b>Profile banner</b><small id="mode">Connecting</small>
+            </div>
+            <label for="about">What do you do?</label
+            ><input
+              id="about"
+              required
+              maxlength="120"
+              value="Coastal architecture and design"
+            />
+            <div class="options">
+              <div>
+                <label for="site">Platform</label
+                ><select id="site">
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="youtube">YouTube</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="x">X</option>
+                  <option value="twitch">Twitch</option>
+                </select>
+              </div>
+              <div>
+                <label for="look">Look</label
+                ><select id="look">
+                  <option value="drawn">Illustrated</option>
+                  <option value="photo">Photo</option>
+                  <option value="clean">Minimal</option>
+                  <option value="bold">Bold</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </div>
+            </div>
+            <label for="words">Cover text (optional)</label
+            ><input id="words" maxlength="60" value="Cove Studio" /><label
+              for="colors"
+              >Colors (optional)</label
+            ><input
+              id="colors"
+              maxlength="60"
+              value="Azure, coral and soft sand"
+            />
+            <button id="go">Check price</button>
+          </fieldset>
+          <p id="notice"></p>
+          <div role="status" id="status"></div>
+          <button type="button" id="reset" hidden>Reset</button>
+        </form>
+        <section aria-label="Result">
+          <div class="mock" id="mock">
+            <img id="media" src="/sample.svg" alt="Local sample" /><b
+              id="title"
+            ></b>
+          </div>
+          <div class="caption row">
+            <span id="caption">Local sample</span
+            ><a id="open" href="/sample.svg" rel="noreferrer" target="_blank"
+              >Open image ↗</a
+            >
+          </div>
+          <div class="guide">
+            <b>Check your layout</b>
+            <p>
+              The preview shows the shape of the cover. The model chooses the
+              final text position. Keep important words away from the edges.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a
+        href="https://app.tryleap.ai/go/api?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=leap_examples&amp;utm_content=leap-ai-cover-images_app"
+        target="_blank"
+        rel="noreferrer"
+        >Get an API key ↗</a
+      ><span>Node.js / JavaScript</span>
+    </footer>
+  </body>
+</html>
