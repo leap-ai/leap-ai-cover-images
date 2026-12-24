@@ -1,25 +1,35 @@
-# AI cover image generator for LinkedIn, YouTube, X, Facebook and Twitch
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/leap-ai-cover-images/main/artwork/mobile-dark.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/leap-ai/leap-ai-cover-images/main/artwork/mobile.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/leap-ai-cover-images/main/artwork/desktop-dark.webp">
+  <img src="https://raw.githubusercontent.com/leap-ai/leap-ai-cover-images/main/artwork/desktop.webp" width="100%" alt="Profile banners. A restored motorcycle and a mountain runner from the Leap banner gallery.">
+</picture>
 
-Build profile banners with the Leap API in Node.js. Preview a platform crop and title in the browser. Choose a look and colors for the final design.
+# AI cover images for five social platforms
 
-This app replaces the 2023 cover image demo. Keep your key on the server.
+Preview your title and crop for LinkedIn, YouTube, X, Facebook or Twitch. [Make your own](#connect-to-leap).
 
 [Use this template](https://github.com/leap-ai/leap-ai-cover-images/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_readme)
 
-## Try the local demo
-
-Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
+**Local demo** · Node.js 22.13 or newer · No key or package install
 
 ```sh
 git clone https://github.com/leap-ai/leap-ai-cover-images.git
-cd leap-ai-cover-images
-npm test
-npm start
+cd leap-ai-cover-images && npm start
 ```
 
 Open [http://127.0.0.1:4315](http://127.0.0.1:4315). Change the platform and the cover text. Select **Check price**, then **Run demo**. The preview uses a fixed illustration. It shows the frame and sample text placement.
 
+The header shows two banners from [Leap’s gallery](https://www.tryleap.ai/recipes/profile-banner?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_gallery). Live results vary. Choose **X**, describe a trail runner in the mountains at sunrise, and select **Photo**. Leave the title blank for a landscape like the one above.
+
+<details>
+<summary>See the local demo and run its tests</summary>
+
 ![Platform selector, title and sample banner crop](preview.png)
+
+Run `npm test` to check success and error cases offline.
+
+</details>
 
 ## Adapt one design for two platforms
 
@@ -64,6 +74,8 @@ Enter a short description and choose a platform. Add optional words and colors. 
 
 ## How it works
 
+This app replaces the 2023 cover image demo. Keep your key on the server.
+
 [client.js](client.js) runs in the browser. [leap.js](leap.js) runs on the server and talks to Leap.
 [local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
@@ -89,6 +101,6 @@ For a 401, check the key on the server. For a 403, check its scopes.
 For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_docs).
 For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_docs).
 
-The Leap mark identifies the API provider. Replace it with your own branding for your project.
+The MIT license covers the code. Replace the Leap branding and artwork when you publish your own app.
 
 [More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE.md)
