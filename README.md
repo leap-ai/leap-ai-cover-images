@@ -20,7 +20,13 @@ cd leap-ai-cover-images && npm start
 
 Open [http://127.0.0.1:4315](http://127.0.0.1:4315). Change the platform and the cover text. Select **Check price**, then **Run demo**. The preview uses a fixed illustration. It shows the frame and sample text placement.
 
-The header shows two banners from [Leap’s gallery](https://www.tryleap.ai/recipes/profile-banner?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_gallery). Live results vary. Choose **X**, describe a trail runner in the mountains at sunrise, and select **Photo**. Leave the title blank for a landscape like the one above.
+## Examples made on Leap
+
+[![A wide X banner with a trail runner in the mountains.](artwork/gallery.webp)](https://www.tryleap.ai/recipes/profile-banner?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_gallery)
+
+[See the full gallery on Leap](https://www.tryleap.ai/recipes/profile-banner?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_gallery). These are examples from the public catalog. Your results will vary.
+
+Choose **X**, describe a trail runner in the mountains at sunrise, and select **Photo**. Leave the title blank for a landscape like the one in the gallery.
 
 <details>
 <summary>See the local demo and run its tests</summary>
