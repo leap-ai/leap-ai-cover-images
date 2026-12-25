@@ -32,7 +32,7 @@ curl -fsS https://api.tryleap.ai/v1/generations \
   -H "idempotency-key: $(uuidgen)" \
   -H "prefer: wait=60" \
   -H "content-type: application/json" \
-  -d '{"model":"leap/profile-banner@1","input":{"site":"x","prompt":"A trail runner in the mountains at sunrise","style":"photo"}}'
+  -d '{"model":"leap/profile-banner@1","input":{"site":"x","about":"A trail runner in the mountains at sunrise","look":"photo"}}'
 ```
 
 Using Claude Code, Codex, or Cursor? Install [Leap Agent Skills](https://github.com/leap-ai/skills) with `npx --yes skills add leap-ai/skills -y --agent claude-code`.
