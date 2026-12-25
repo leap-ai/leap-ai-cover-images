@@ -9,9 +9,11 @@
 
 Preview your title and crop for LinkedIn, YouTube, X, Facebook or Twitch. [Make your own](#connect-to-leap).
 
-[Use this template](https://github.com/leap-ai/leap-ai-cover-images/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_readme)
+[Use this template](https://github.com/leap-ai/leap-ai-cover-images/generate) · [Profile banner inputs](https://www.tryleap.ai/docs/models?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_docs#models-and-presets) · [Profile banners](https://www.tryleap.ai/recipes/profile-banner?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_product) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_readme)
 
-**Local demo** · Node.js 22.13 or newer · No key or package install
+**Try the sample without an API key.** The preview uses saved artwork. You can change the crop and text. The demo runs on Node.js 22.13 or later with no packages to install.
+
+[Connect a server key](#connect-to-leap) to use your own input. Check the price for free. A successful run uses paid credit.
 
 ```sh
 git clone https://github.com/leap-ai/leap-ai-cover-images.git
@@ -110,3 +112,5 @@ For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/e
 The MIT license covers the code. Replace the Leap branding and artwork when you publish your own app.
 
 [More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE.md)
+
+[All eight GitHub examples](https://www.tryleap.ai/docs/examples/github?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_examples) · [Leap API and MCP](https://www.tryleap.ai/developers?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_developers)
