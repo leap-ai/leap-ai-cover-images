@@ -22,6 +22,21 @@ cd leap-ai-cover-images && npm start
 
 Open [http://127.0.0.1:4315](http://127.0.0.1:4315). Change the platform and the cover text. Select **Check price**, then **Run demo**. The preview uses a fixed illustration. It shows the frame and sample text placement.
 
+## Call the API directly
+
+Quote first with `POST /v1/quotes`, then generate a banner with a fresh UUID `idempotency-key`:
+
+```sh
+curl -fsS https://api.tryleap.ai/v1/generations \
+  -H "x-api-key: $LEAP_API_KEY" \
+  -H "idempotency-key: $(uuidgen)" \
+  -H "prefer: wait=60" \
+  -H "content-type: application/json" \
+  -d '{"model":"leap/profile-banner@1","input":{"site":"x","prompt":"A trail runner in the mountains at sunrise","style":"photo"}}'
+```
+
+Using Claude Code, Codex, or Cursor? Install [Leap Agent Skills](https://github.com/leap-ai/skills) with `npx --yes skills add leap-ai/skills -y --agent claude-code`.
+
 ## Examples made on Leap
 
 [![A wide X banner with a trail runner in the mountains.](artwork/gallery.webp)](https://www.tryleap.ai/recipes/profile-banner?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-cover-images_gallery)
